@@ -43,5 +43,5 @@ Open [http://localhost:3000](http://localhost:3000)
 ---
 
 <div align="center">
-Made with ❤️ by <strong>Faraz Aamir</strong> &nbsp;·&nbsp; <a href="https://aamirfabrics-nine.vercel.app/">Live Site</a>
+Made with ❤️ by <strong>Faraz Aamir</strong> &nbsp;·&nbsp; <a href="https://aamirfabrics.vercel.app/">Live Site</a>
 </div>
