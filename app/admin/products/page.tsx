@@ -12,6 +12,8 @@ export default function AdminProductsPage() {
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   // Form state
   const emptyForm = {
@@ -62,12 +64,14 @@ export default function AdminProductsPage() {
   const openAdd = () => {
     setEditingProduct(null);
     setForm(emptyForm);
+    setFormError(null);
     setShowCustomBrand(false);
     setShowCustomFabric(false);
     setShowForm(true);
   };
 
   const openEdit = (p: any) => {
+    setFormError(null);
     setEditingProduct(p);
     const isCustomBrand = !brands.includes(p.brand);
     const isCustomFabric = !fabrics.includes(p.fabricType);
@@ -94,34 +98,67 @@ export default function AdminProductsPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const finalBrand = form.brand === "Other" ? customBrand : form.brand;
-    const finalFabric = form.fabricType === "Other" ? customFabric : form.fabricType;
+    setFormError(null);
+    setSubmitting(true);
 
-    const body: any = {
-      name: form.name, brand: finalBrand, category: form.category, fabricType: finalFabric,
-      price: form.discountPrice > 0 ? form.discountPrice : (form.originalPrice > 0 ? form.originalPrice : form.price),
-      originalPrice: form.originalPrice > 0 ? form.originalPrice : null,
-      discountPrice: form.discountPrice > 0 ? form.discountPrice : null,
-      discountPercent: form.discountPercent > 0 ? form.discountPercent : null,
-      discountExpiry: form.discountExpiry || null,
-      description: form.description,
-      images: JSON.stringify(form.images.split(",").map(s => s.trim()).filter(Boolean)),
-      sizes: JSON.stringify(form.sizes.split(",").map(s => s.trim()).filter(Boolean)),
-      colors: JSON.stringify(form.colors.split(",").map(s => s.trim()).filter(Boolean)),
-      stockQuantity: form.stockQuantity,
-      isOutOfStock: form.stockQuantity <= 0,
-      isFeatured: form.isFeatured, isNewArrival: form.isNewArrival, isBestSeller: form.isBestSeller,
-      tags: form.tags ? JSON.stringify(form.tags.split(",").map(s => s.trim()).filter(Boolean)) : null,
-    };
+    try {
+      const finalBrand = form.brand === "Other" ? customBrand : form.brand;
+      const finalFabric = form.fabricType === "Other" ? customFabric : form.fabricType;
 
-    if (editingProduct) {
-      await fetch(`/api/products/${editingProduct.id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    } else {
-      body.slug = form.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "");
-      await fetch("/api/products", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      // Client-side validation
+      if (!form.name.trim()) { setFormError("Product name is required"); setSubmitting(false); return; }
+      if (!finalBrand.trim()) { setFormError("Brand is required"); setSubmitting(false); return; }
+      if (!finalFabric.trim()) { setFormError("Fabric type is required"); setSubmitting(false); return; }
+      if (!form.description.trim()) { setFormError("Description is required"); setSubmitting(false); return; }
+      if (form.originalPrice <= 0 && form.price <= 0) { setFormError("Price must be greater than 0"); setSubmitting(false); return; }
+      if (!form.images.trim()) { setFormError("At least one image URL is required"); setSubmitting(false); return; }
+      if (!form.colors.trim()) { setFormError("At least one color is required"); setSubmitting(false); return; }
+
+      const body: any = {
+        name: form.name.trim(),
+        brand: finalBrand.trim(),
+        category: form.category,
+        fabricType: finalFabric.trim(),
+        price: form.discountPrice > 0 ? form.discountPrice : (form.originalPrice > 0 ? form.originalPrice : form.price),
+        originalPrice: form.originalPrice > 0 ? form.originalPrice : null,
+        discountPrice: form.discountPrice > 0 ? form.discountPrice : null,
+        discountPercent: form.discountPercent > 0 ? form.discountPercent : null,
+        discountExpiry: form.discountExpiry || null,
+        description: form.description.trim(),
+        images: JSON.stringify(form.images.split(",").map(s => s.trim()).filter(Boolean)),
+        sizes: JSON.stringify(form.sizes.split(",").map(s => s.trim()).filter(Boolean)),
+        colors: JSON.stringify(form.colors.split(",").map(s => s.trim()).filter(Boolean)),
+        stockQuantity: form.stockQuantity,
+        isOutOfStock: form.stockQuantity <= 0,
+        isFeatured: form.isFeatured, isNewArrival: form.isNewArrival, isBestSeller: form.isBestSeller,
+        tags: form.tags ? JSON.stringify(form.tags.split(",").map(s => s.trim()).filter(Boolean)) : null,
+      };
+
+      let res: Response;
+      if (editingProduct) {
+        res = await fetch(`/api/products/${editingProduct.id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      } else {
+        body.slug = form.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "").replace(/^-+/, "");
+        if (!body.slug) { setFormError("Product name must contain at least one alphanumeric character"); setSubmitting(false); return; }
+        res = await fetch("/api/products", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      }
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({ error: "Unknown error occurred" }));
+        setFormError(errorData.error || `Failed to ${editingProduct ? "update" : "add"} product (Status: ${res.status})`);
+        setSubmitting(false);
+        return;
+      }
+
+      setShowForm(false);
+      setFormError(null);
+      fetchProducts();
+    } catch (err: any) {
+      console.error("Product submit error:", err);
+      setFormError(err.message || "Network error — please check your connection and try again");
+    } finally {
+      setSubmitting(false);
     }
-    setShowForm(false);
-    fetchProducts();
   };
 
   const deleteProduct = async (id: string) => {
@@ -167,6 +204,17 @@ export default function AdminProductsPage() {
                 <button onClick={() => setShowForm(false)} className="text-gray-400 hover:text-primary text-2xl">&times;</button>
               </div>
               <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Error Banner */}
+                {formError && (
+                  <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm font-body flex items-start gap-2">
+                    <span className="text-red-500 mt-0.5">⚠</span>
+                    <div>
+                      <p className="font-medium">Error</p>
+                      <p>{formError}</p>
+                    </div>
+                    <button type="button" onClick={() => setFormError(null)} className="ml-auto text-red-400 hover:text-red-600">&times;</button>
+                  </div>
+                )}
                 {/* Name */}
                 <div>
                   <label className="block text-xs font-body text-gray-500 tracking-wider uppercase mb-1">Product Name *</label>
@@ -294,10 +342,11 @@ export default function AdminProductsPage() {
 
                 {/* Submit */}
                 <div className="flex gap-3 pt-2">
-                  <button type="submit" className="flex-1 py-3 bg-accent text-white font-body text-sm tracking-[0.15em] uppercase hover:bg-accent/90 transition-colors">
-                    {editingProduct ? "Update Product" : "Add Product"}
+                  <button type="submit" disabled={submitting} className="flex-1 py-3 bg-accent text-white font-body text-sm tracking-[0.15em] uppercase hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                    {submitting && <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
+                    {submitting ? "Saving..." : (editingProduct ? "Update Product" : "Add Product")}
                   </button>
-                  <button type="button" onClick={() => setShowForm(false)} className="px-6 py-3 border border-gray-200 text-sm font-body hover:bg-gray-50 transition-colors">
+                  <button type="button" onClick={() => setShowForm(false)} disabled={submitting} className="px-6 py-3 border border-gray-200 text-sm font-body hover:bg-gray-50 transition-colors disabled:opacity-50">
                     Cancel
                   </button>
                 </div>

@@ -15,6 +15,7 @@ import "swiper/css/effect-fade";
 const slides = [
   {
     image: "/images/hero1.png",
+    imageMobile: "/images/hero1-mobile.webp",
     subtitle: "Spring / Summer 2026",
     title: "Luxury\nUnstitched\nCollection",
     description: "Discover Premium Fabrics From Top Brands",
@@ -26,6 +27,7 @@ const slides = [
   },
   {
     image: "/images/hero2.png",
+    imageMobile: "/images/hero2-mobile.webp",
     subtitle: "Exclusive Designs",
     title: "Royal\nEmbroidered\nMasterpieces",
     description: "Handcrafted Elegance For Every Occasion",
@@ -37,6 +39,7 @@ const slides = [
   },
   {
     image: "/images/hero3.png",
+    imageMobile: "/images/hero3-mobile.webp",
     subtitle: "New Season",
     title: "Premium\nLawn &\nCotton",
     description: "Fresh Prints & Vibrant Colors For The Season",
@@ -80,19 +83,34 @@ export default function Hero() {
             <div className="relative h-screen w-full">
               {/* Background Image with subtle zoom animation */}
               <div className="absolute inset-0 overflow-hidden">
+                {/* Desktop image — hidden on mobile */}
                 <Image
                   src={slide.image}
-                  alt={slide.title}
+                  alt={slide.title.replace(/\n/g, " ")}
                   fill
-                  className={`object-cover object-top transition-transform duration-[8000ms] ease-out ${
+                  className={`object-cover object-center transition-transform duration-[8000ms] ease-out hidden md:block ${
                     activeIndex === index ? "scale-105" : "scale-100"
                   }`}
                   priority={index === 0}
-                  sizes="100vw"
+                  sizes="(max-width: 768px) 0px, 100vw"
+                  quality={85}
+                />
+                {/* Mobile image — portrait crop, shown only on small screens */}
+                <Image
+                  src={slide.imageMobile}
+                  alt={slide.title.replace(/\n/g, " ")}
+                  fill
+                  className={`object-cover object-center transition-transform duration-[8000ms] ease-out block md:hidden ${
+                    activeIndex === index ? "scale-105" : "scale-100"
+                  }`}
+                  priority={index === 0}
+                  sizes="(max-width: 768px) 100vw, 0px"
                   quality={85}
                 />
                 {/* Dark gradient overlay — makes text always readable on any image */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent md:bg-gradient-to-r md:from-black/65 md:via-black/30 md:to-transparent" />
+                {/* Extra bottom gradient on mobile for readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent md:hidden" />
               </div>
             </div>
           </SwiperSlide>
