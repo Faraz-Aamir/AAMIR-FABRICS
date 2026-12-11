@@ -25,7 +25,7 @@ function SearchContent() {
   }, [query]);
 
   return (
-    <div className="pt-20 min-h-screen">
+    <div className="pt-20 min-h-[50vh]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Breadcrumb items={[{ label: "Search" }]} />
         <h1 className="font-heading text-3xl text-primary mt-4 mb-2">Search Results</h1>
@@ -36,7 +36,7 @@ function SearchContent() {
             {[...Array(4)].map((_, i) => (<div key={i} className="animate-pulse"><div className="aspect-[3/4] bg-gray-200 mb-3" /><div className="h-3 bg-gray-200 w-1/3 mb-2" /><div className="h-4 bg-gray-200 w-2/3" /></div>))}
           </div>
         ) : products.length === 0 ? (
-          <div className="text-center py-16">
+          <div className="text-center py-8">
             <p className="font-body text-gray-400 mb-4">No products found{query ? ` for "${query}"` : ""}</p>
             <a href="/products" className="text-accent text-sm font-body hover:underline">Browse All Products →</a>
           </div>
@@ -51,5 +51,5 @@ function SearchContent() {
 }
 
 export default function SearchPage() {
-  return <Suspense fallback={<div className="pt-20 min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin" /></div>}><SearchContent /></Suspense>;
+  return <Suspense fallback={<div className="pt-20 min-h-[50vh] flex items-center justify-center"><div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin" /></div>}><SearchContent /></Suspense>;
 }
