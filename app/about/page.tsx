@@ -12,7 +12,7 @@ export default function AboutPage() {
           <div className="w-12 h-0.5 bg-accent mx-auto mb-6" />
           <p className="font-body text-gray-600 leading-relaxed">
             Founded with a passion for premium fabrics, <strong>Aamir Fabrics</strong> has been serving discerning customers
-            across Pakistan since its inception. We curate the finest unstitched collections from the country&apos;s most
+            across Pakistan. We curate the finest unstitched collections from the country&apos;s most
             prestigious brands, bringing you elegance, quality, and style under one roof.
           </p>
         </section>
