@@ -4,6 +4,7 @@ import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CartSidebar from "@/components/CartSidebar";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import SearchPanel from "@/components/SearchPanel";
 import AuthPanel from "@/components/AuthPanel";
 import { ToastProvider } from "@/components/ToastProvider";
@@ -34,6 +35,7 @@ export default function RootLayout({
             <AuthPanel />
             <main>{children}</main>
             <Footer />
+            <WhatsAppButton />
 
           </ToastProvider>
         </Providers>
