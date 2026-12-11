@@ -23,7 +23,7 @@ export default function ReturnPolicyPage() {
         <section>
           <h2 className="font-heading text-xl text-primary mb-3">How to Return</h2>
           <ol className="list-decimal list-inside space-y-2">
-            <li>Contact us at <strong>info@aamirfabrics.com</strong> or call <strong>+92 300 1234567</strong></li>
+            <li>Contact us at <strong>info@aamirfabrics.com</strong> or call <a href="tel:+923347092152"><strong>+92 334 7092152</strong></a></li>
             <li>Provide your order number and reason for return</li>
             <li>Our team will arrange a pickup or provide return shipping instructions</li>
             <li>Once received and inspected, refund will be processed</li>
