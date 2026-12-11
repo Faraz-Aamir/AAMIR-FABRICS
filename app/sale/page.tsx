@@ -118,11 +118,16 @@ export default function SalePage() {
 
   useEffect(() => { fetchProducts(); }, [fetchProducts]);
 
+  // Compact header when there is no live/upcoming sale; full-height banner only for an active/upcoming sale
+  const compactHeader = !saleLoading && (!sale || sale.status === "ended");
+
   return (
     <div>
       {/* ─── PAGE HEADER — always shows "SALE" ─── */}
       <div
-        className="relative h-[220px] sm:h-[280px] md:h-[320px] flex items-center justify-center overflow-hidden"
+        className={compactHeader
+          ? "relative h-[140px] sm:h-[180px] flex items-center justify-center overflow-hidden"
+          : "relative h-[220px] sm:h-[280px] md:h-[320px] flex items-center justify-center overflow-hidden"}
         style={{ background: "linear-gradient(135deg, #111111 0%, #1a1a1a 50%, #0a0a0a 100%)" }}
       >
         {/* Animated background accent */}
@@ -132,9 +137,9 @@ export default function SalePage() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.3 }}
           className="text-center z-10 px-4"
         >
           {/* Sale name or just SALE */}
@@ -192,7 +197,7 @@ export default function SalePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="text-center py-20"
+              className="text-center py-8"
             >
               <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center bg-gray-100">
                 <svg className="w-10 h-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
