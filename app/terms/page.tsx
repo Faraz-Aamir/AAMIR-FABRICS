@@ -10,7 +10,7 @@ export default function TermsPage() {
         <p>Last updated: March 2026</p>
         <section>
           <h2 className="font-heading text-xl text-primary mb-3">General</h2>
-          <p>By accessing and using aamirfabrics.com, you agree to comply with these terms. We reserve the right to modify these terms at any time without prior notice.</p>
+          <p>By accessing and using aamirfabrics.vercel.app, you agree to comply with these terms. We reserve the right to modify these terms at any time without prior notice.</p>
         </section>
         <section>
           <h2 className="font-heading text-xl text-primary mb-3">Products</h2>
