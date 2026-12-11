@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { useCart } from "@/contexts/CartContext";
+import { useWishlist } from "@/contexts/WishlistContext";
 import { useUI } from "@/contexts/UIContext";
 import { usePathname } from "next/navigation";
 
@@ -15,6 +16,7 @@ export default function Navbar() {
   const accountDropdownRef = useRef<HTMLDivElement>(null);
   const { data: session } = useSession();
   const { totalItems, setIsCartOpen } = useCart();
+  const { totalItems: wishlistCount } = useWishlist();
   const { setIsSearchOpen, setIsAuthOpen, setAuthTab } = useUI();
   const pathname = usePathname();
 
@@ -176,6 +178,22 @@ export default function Navbar() {
                 </button>
               )}
             </div>
+
+            {/* Wishlist */}
+            <Link
+              href="/wishlist"
+              className="text-white hover:text-accent transition-all duration-300 hover:scale-110 relative"
+              aria-label="Wishlist"
+            >
+              <svg className="w-[22px] h-[22px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+              {wishlistCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-accent text-white text-[9px] font-body rounded-full flex items-center justify-center font-medium">
+                  {wishlistCount}
+                </span>
+              )}
+            </Link>
 
             {/* Cart */}
             <button

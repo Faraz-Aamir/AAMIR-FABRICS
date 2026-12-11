@@ -19,9 +19,9 @@ export default function PageHeader({ title, subtitle, bgImage }: PageHeaderProps
       }}
     >
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.3 }}
         className="text-center z-10 px-4"
       >
         <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-white mb-3">{title}</h1>

@@ -16,9 +16,9 @@ export default function Categories() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.3 }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
@@ -61,7 +61,7 @@ export default function Categories() {
                       {cat.name}
                     </h3>
                     <div className="overflow-hidden">
-                      <div className="btn-gold-outline !border-white !text-white group-hover:!bg-accent group-hover:!border-accent inline-block text-xs transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                      <div className="btn-gold-outline !border-white !text-white group-hover:!bg-accent group-hover:!border-accent inline-block text-xs transition-all duration-300">
                         Shop {cat.name}
                       </div>
                     </div>

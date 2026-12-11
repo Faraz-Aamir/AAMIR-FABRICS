@@ -19,9 +19,9 @@ export default function FeaturedBrands() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.3 }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
@@ -32,12 +32,12 @@ export default function FeaturedBrands() {
 
         {/* Brands Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 md:gap-8">
-          {brands.map((brand, index) => (
+          {brands.map((brand) => (
             <motion.div
               key={brand.name}
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 1, scale: 1 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
+              transition={{ duration: 0.25 }}
               viewport={{ once: true }}
               whileHover={{ scale: 1.05, y: -5 }}
               className="bg-white border border-gray-100 p-8 md:p-10 flex flex-col items-center justify-center cursor-pointer

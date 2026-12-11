@@ -8,28 +8,28 @@ const collections = [
   {
     name: "Lawn Collection",
     description: "Breathable & vibrant prints for summer",
-    image: "https://images.unsplash.com/photo-1558171813-4c088753af8f?w=1200&h=500&fit=crop",
+    image: "/images/fabric-lawn.png",
     count: "85+ Designs",
     href: "/products?fabric=Lawn",
   },
   {
     name: "Cotton Collection",
     description: "Classic comfort for everyday wear",
-    image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&h=500&fit=crop",
+    image: "/images/fabric-cotton.png",
     count: "60+ Designs",
     href: "/products?fabric=Cotton",
   },
   {
     name: "Winter Khaddar",
     description: "Warm & cozy fabrics for the season",
-    image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=500&fit=crop",
+    image: "/images/fabric-khaddar.png",
     count: "45+ Designs",
     href: "/products?fabric=Khaddar",
   },
   {
     name: "Luxury Embroidery",
     description: "Handcrafted elegance for special occasions",
-    image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=1200&h=500&fit=crop",
+    image: "/images/fabric-embroidery.png",
     count: "30+ Designs",
     href: "/products?fabric=Embroidered",
   },
@@ -41,9 +41,9 @@ export default function FabricCollections() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.3 }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >

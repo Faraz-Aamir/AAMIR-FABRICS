@@ -3,23 +3,43 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import { useCart } from "@/contexts/CartContext";
 import { useUI } from "@/contexts/UIContext";
 
 export default function NewArrivals() {
   const [products, setProducts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const { data: session } = useSession();
   const { addItem } = useCart();
   const { setIsAuthOpen, setAuthTab } = useUI();
 
-  useEffect(() => {
-    fetch("/api/products?newArrivals=true&limit=8")
-      .then(r => r.json())
-      .then(data => setProducts(data.products || []))
-      .catch(() => {});
+  const fetchProducts = useCallback(() => {
+    setLoading(true);
+    setError(false);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    fetch("/api/products?newArrivals=true&limit=8", { signal: controller.signal })
+      .then((r) => {
+        if (!r.ok) throw new Error("Failed to load products");
+        return r.json();
+      })
+      .then((data) => {
+        setProducts(data.products || []);
+        setLoading(false);
+      })
+      .catch(() => {
+        setError(true);
+        setLoading(false);
+      })
+      .finally(() => clearTimeout(timer));
   }, []);
+
+  useEffect(() => {
+    fetchProducts();
+  }, [fetchProducts]);
 
   const handleAddToCart = (e: React.MouseEvent, p: any) => {
     e.preventDefault();
@@ -35,9 +55,9 @@ export default function NewArrivals() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.3 }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
@@ -109,11 +129,22 @@ export default function NewArrivals() {
           })}
         </div>
 
-        {products.length === 0 && (
+        {loading ? (
           <div className="text-center py-12">
             <p className="font-body text-gray-400">Loading latest arrivals...</p>
           </div>
-        )}
+        ) : error ? (
+          <div className="text-center py-12">
+            <p className="font-body text-gray-500 mb-4">Products are unavailable right now — please try again later.</p>
+            <button onClick={fetchProducts} className="btn-gold-outline inline-block">
+              Retry
+            </button>
+          </div>
+        ) : products.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="font-body text-gray-400">No products available yet.</p>
+          </div>
+        ) : null}
 
         {/* View All Button */}
         <motion.div

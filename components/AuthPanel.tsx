@@ -184,7 +184,7 @@ export default function AuthPanel() {
                     <p className="text-right mt-1">
                       <button
                         type="button"
-                        onClick={() => setError("To reset your password, please contact us on WhatsApp at +92 300 1234567")}
+                        onClick={() => setError("To reset your password, please contact us on WhatsApp at +92 334 7092152")}
                         className="text-xs font-body text-accent hover:underline"
                       >
                         Forgot Password?
